@@ -1,0 +1,123 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #ffe6f2; /* Fondo de página rosado suave */
+    overflow: hidden; /* Evita scroll por pétalos */
+}
+
+.petals-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* No interfiere con clics en la carta */
+    z-index: -1; /* Detrás de la carta */
+}
+
+.petal {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background-color: #ff99cc; /* Rosa para pétalos */
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* Forma de pétalo ovalada */
+    opacity: 0.7;
+    animation: float 10s linear infinite; /* Animación de flotación */
+}
+
+/* Animación de flotación: cae desde arriba, rota y se desvanece */
+@keyframes float {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Delays aleatorios para cada pétalo (ajusta para más variedad) */
+.petal:nth-child(1) { animation-delay: 0s; left: 10%; }
+.petal:nth-child(2) { animation-delay: 1s; left: 20%; }
+.petal:nth-child(3) { animation-delay: 2s; left: 30%; }
+.petal:nth-child(4) { animation-delay: 3s; left: 40%; }
+.petal:nth-child(5) { animation-delay: 4s; left: 50%; }
+.petal:nth-child(6) { animation-delay: 5s; left: 60%; }
+.petal:nth-child(7) { animation-delay: 6s; left: 70%; }
+.petal:nth-child(8) { animation-delay: 7s; left: 80%; }
+.petal:nth-child(9) { animation-delay: 8s; left: 90%; }
+.petal:nth-child(10) { animation-delay: 9s; left: 15%; }
+
+/* Estilos de la carta (sin cambios) */
+.card-container {
+    perspective: 1000px;
+    z-index: 1; /* Delante de los pétalos */
+}
+
+.card {
+    width: 300px;
+    height: 225px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.card:hover {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 110%;
+    height: 125%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid #ff99cc;
+}
+
+.card-front {
+    background-color: #ffb3d9;
+    color: #800040;
+}
+
+.card-back {
+    background-color: #ff66b3;
+    color: white;
+    transform: rotateY(180deg);
+}
+/* ... (código anterior de body, petals-background, petal, @keyframes, etc.) ... */
+
+/* Estilos del botón */
+#confetti-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #ff66b3; /* Rosa intenso */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#confetti-btn:hover {
+    background-color: #ff3385; /* Rosa más oscuro al hover */
+}
+
+/* ... (código anterior de card-container, card, etc.) ... */
